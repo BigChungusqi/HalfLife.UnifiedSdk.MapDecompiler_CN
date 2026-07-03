@@ -1,0 +1,101 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="using:HalfLife.UnifiedSdk.MapDecompiler.GUI.ViewModels"
+		xmlns:dec="using:HalfLife.UnifiedSdk.MapDecompiler.GUI.Views"
+		xmlns:converters="using:HalfLife.UnifiedSdk.MapDecompiler.GUI.Converters"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+		x:Class="HalfLife.UnifiedSdk.MapDecompiler.GUI.Views.MainWindow"
+		Icon="/Assets/avalonia-logo.ico"
+		Title="半条命统一SDK地图反编译器"
+		WindowState="Maximized"
+		Closing="Window_Closing">
+
+	<Window.Resources>
+		<converters:JobStatusToStringConverter x:Key="JobStatusToStringConverter"/>
+	</Window.Resources>
+
+	<Design.DataContext>
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+
+	<DockPanel>
+		<Menu DockPanel.Dock="Top">
+			<MenuItem Header="_文件">
+				<MenuItem Header="_转换" Command="{Binding ConvertFilesCommand}"/>
+				<MenuItem Header="_退出" Command="{Binding QuitCommand}"/>
+			</MenuItem>
+			<MenuItem Header="_视图">
+				<MenuItem Header="主题">
+					<MenuItem Header="浅色" Click="Theme_ChangeToLight"/>
+					<MenuItem Header="深色" Click="Theme_ChangeToDark"/>
+				</MenuItem>
+			</MenuItem>
+			<MenuItem Header="_帮助">
+				<MenuItem Header="_关于" Click="About_Click"/>
+			</MenuItem>
+		</Menu>
+
+		<Grid ColumnDefinitions="*, *"
+			  RowDefinitions="Auto, Auto, *">
+			<dec:DecompilerOptionsView Grid.Column="0" Grid.Row="0"
+									   DataContext="{Binding DecompilerOptions}"/>
+
+			<StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+				<Button Content="全部取消" Command="{Binding CancelAllCommand}"/>
+				<Button Content="全部重新反编译" Command="{Binding DecompileAllAgainCommand}"/>
+			</StackPanel>
+			
+			<SelectableTextBlock Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" TextWrapping="Wrap" Name="DescriptionText">
+欢迎使用半条命统一SDK地图反编译器<LineBreak/>
+<LineBreak/>
+要转换文件，请转到"文件"菜单并选择"转换"。<LineBreak/>
+在转换对话框中可以选择多个bsp文件。<LineBreak/>
+转换任务将列在左侧的列表视图中。<LineBreak/>
+可以列出任意数量的转换任务，并将并行处理。<LineBreak/>
+转换过程中可以添加和删除列表中的任务。<LineBreak/>
+选择一个转换任务以查看其日志。<LineBreak/>
+<LineBreak/>
+在左侧配置反编译器选项。<LineBreak/>
+选项在添加文件时生效。<LineBreak/>
+之后无法更改，除非重新转换文件。
+			</SelectableTextBlock>
+
+			<Grid Grid.Column="0" Grid.ColumnSpan="2"
+				  Grid.Row="2"
+				  ColumnDefinitions="*, 4, *"
+				  RowDefinitions="*">
+				<DataGrid Grid.Column="0"
+						  Grid.Row="1"
+						  ItemsSource="{Binding Files}"
+						  AutoGenerateColumns="False"
+						  IsReadOnly="True"
+						  CanUserReorderColumns="False"
+						  CanUserSortColumns="False"
+						  SelectionMode="Single"
+						  SelectedItem="{Binding CurrentJob}">
+					<DataGrid.Columns>
+						<DataGridTextColumn Header="源文件" Binding="{Binding From}"/>
+						<DataGridTextColumn Header="目标文件" Binding="{Binding To}"/>
+						<DataGridTextColumn Header="状态" Binding="{Binding Status, Converter={StaticResource JobStatusToStringConverter}}"/>
+					</DataGrid.Columns>
+
+					<DataGrid.ContextMenu>
+						<ContextMenu>
+							<MenuItem Header="删除" Command="{Binding DeleteCommand}"/>
+							<MenuItem Header="重新反编译" Command="{Binding DecompileAgainCommand}"/>
+						</ContextMenu>
+					</DataGrid.ContextMenu>
+				</DataGrid>
+
+				<GridSplitter Grid.Column="1"
+							  Grid.Row="2"
+							  Background="Gray"
+							  ResizeDirection="Columns"/>
+
+				<dec:DecompilerOutputView Grid.Column="2" Grid.Row="1"/>
+			</Grid>
+		</Grid>
+	</DockPanel>
+</Window>

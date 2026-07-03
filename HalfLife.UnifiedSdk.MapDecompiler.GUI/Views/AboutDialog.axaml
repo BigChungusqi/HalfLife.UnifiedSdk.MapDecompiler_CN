@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HalfLife.UnifiedSdk.MapDecompiler.GUI.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="HalfLife.UnifiedSdk.MapDecompiler.GUI.Views.AboutDialog"
+        Title="关于半条命统一SDK地图反编译器"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        ShowInTaskbar="False">
+    <Design.DataContext>
+        <vm:AboutDialogViewModel/>
+    </Design.DataContext>
+    <StackPanel>
+        <SelectableTextBlock Margin="20">
+半条命统一SDK地图反编译器 <Run Text="{Binding Version}"/><LineBreak/>
+<LineBreak/>
+2024 Sam Vanheer<LineBreak/>
+<LineBreak/>
+邮箱: sam.vanheer@outlook.com<LineBreak/>
+<LineBreak/>
+基于id Software制作的bspc<LineBreak/>
+版权所有 (C) 1999-2005 Id Software, Inc.<LineBreak/>
+保留所有权利。<LineBreak/>
+<LineBreak/>
+灵感来自Mr Elusive制作的WinBSPC<LineBreak/>
+灵感来自Skyler 'Zipster' York制作的BSPTwoMap<LineBreak/>
+<LineBreak/>
+使用Daniel 'Logic &amp; Trick' Walder的Sledge关卡编辑器代码<LineBreak/>
+版权所有 (c) 2018, Daniel Walder<LineBreak/>
+保留所有权利。<LineBreak/>
+<LineBreak/>
+使用Daniel 'Logic &amp; Trick' Walder的Sledge.Formats代码<LineBreak/>
+版权所有 (c) 2019, Daniel Walder<LineBreak/>
+保留所有权利。
+        </SelectableTextBlock>
+        
+        <Button Content="确定" Click="Button_Ok"
+                HorizontalAlignment="Right" HorizontalContentAlignment="Center"
+                Width="100"/>
+    </StackPanel>
+</Window>

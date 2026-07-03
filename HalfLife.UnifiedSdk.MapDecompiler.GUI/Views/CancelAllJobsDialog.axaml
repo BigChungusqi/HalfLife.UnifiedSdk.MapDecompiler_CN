@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HalfLife.UnifiedSdk.MapDecompiler.GUI.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="70"
+        x:Class="HalfLife.UnifiedSdk.MapDecompiler.GUI.Views.CancelAllJobsDialog"
+        Title="取消所有任务？"
+        SizeToContent="Height"
+        Width="300"
+        WindowStartupLocation="CenterScreen">
+    <Design.DataContext>
+        <vm:CancelAllJobsDialogViewModel/>
+    </Design.DataContext>
+    <Grid ColumnDefinitions="*, Auto, Auto"
+          RowDefinitions="Auto, Auto"
+          Margin="10">
+        <TextBlock Grid.Column="0" Grid.ColumnSpan="3"
+                   Grid.Row="0"
+                   Text="是否要取消正在进行的任务？"/>
+        
+        <Button Grid.Column="1"
+                Grid.Row="1"
+                Content="是" Command="{Binding YesCommand}"/>
+
+        <Button Grid.Column="2"
+                Grid.Row="1"
+                Content="取消" Command="{Binding CancelCommand}"
+                IsDefault="True"/>
+    </Grid>
+</Window>

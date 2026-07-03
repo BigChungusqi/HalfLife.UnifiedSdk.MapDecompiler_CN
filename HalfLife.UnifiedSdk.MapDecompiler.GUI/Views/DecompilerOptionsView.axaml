@@ -1,0 +1,115 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:HalfLife.UnifiedSdk.MapDecompiler;assembly=HalfLife.UnifiedSdk.MapDecompiler"
+             xmlns:converters="using:HalfLife.UnifiedSdk.MapDecompiler.GUI.Converters"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="HalfLife.UnifiedSdk.MapDecompiler.GUI.Views.DecompilerOptionsView">
+    <UserControl.Resources>
+        <converters:EnumToBooleanConverter x:Key="EnumToBooleanConverter"/>
+        <converters:DecompilerStrategyToIntConverter x:Key="DecompilerStrategyToIntConverter"/>
+    </UserControl.Resources>
+
+    <Grid ColumnDefinitions="Auto, Auto, *"
+          RowDefinitions="Auto, Auto, Auto, Auto">
+        <Grid Grid.Column="0" Grid.ColumnSpan="3"
+              Grid.Row="0"
+              ColumnDefinitions="Auto, *, Auto"
+              RowDefinitions="Auto">
+
+            <Label Grid.Column="0" Content="输出目录:"/>
+            <TextBox Grid.Column="1"
+                     Text="{Binding Settings.OutputDirectory}"/>
+            <Button Grid.Column="2"
+                    Content="浏览"
+                    Command="{Binding BrowseOutputDirectoryCommand}"/>
+        </Grid>
+
+        <Grid Grid.Column="0" Grid.Row="1"
+              ColumnDefinitions="Auto"
+              RowDefinitions="Auto, Auto, Auto">
+            <CheckBox Grid.Row="0"
+                      Content="如果地图包含嵌入纹理则生成WAD文件"
+                      IsChecked="{Binding Settings.GenerateWadFile}"/>
+
+            <CheckBox Grid.Row="1"
+                      Content="对生成的面应用NULL纹理"
+                      IsChecked="{Binding Settings.ApplyNullToGeneratedFaces}"/>
+
+            <CheckBox Grid.Row="2"
+                      Content="始终为刷子实体生成原点刷子"
+                      IsChecked="{Binding Settings.AlwaysGenerateOriginBrushes}"/>
+        </Grid>
+        
+        <Label Grid.Column="0" Grid.Row="2"
+               Content="选择反编译器:"/>
+
+        <TabControl Grid.Column="0" Grid.Row="3"
+                    Grid.IsSharedSizeScope="True"
+                    SelectedIndex="{Binding Settings.DecompilerStrategy, Converter={StaticResource DecompilerStrategyToIntConverter}}">
+            <TabItem Header="基于树的反编译器">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition SharedSizeGroup="DecompilerTabItemHeight"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid ColumnDefinitions="Auto, Auto, Auto, Auto"
+                      RowDefinitions="Auto, Auto, Auto, *">
+                        <Label Grid.Column="0" Grid.Row="0" Content="常规:"/>
+
+                        <CheckBox Grid.Column="0" Grid.Row="1"
+                                  Content="合并刷子"
+                                  IsChecked="{Binding Settings.MergeBrushes}"/>
+
+                        <CheckBox Grid.Column="0" Grid.Row="2"
+                                  Content="包含液体"
+                                  IsChecked="{Binding Settings.IncludeLiquids}"/>
+
+                        <Label Grid.Column="1" Grid.Row="0" Content="刷子优化:"/>
+
+                        <RadioButton Grid.Column="1" Grid.Row="1"
+                                     GroupName="BrushOptimization"
+                                     Content="最佳纹理匹配"
+                                     IsChecked="{Binding Path=Settings.BrushOptimization, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static local:BrushOptimization.BestTextureMatch}}" />
+
+                        <RadioButton Grid.Column="1" Grid.Row="2"
+                                     GroupName="BrushOptimization"
+                                     Content="最少刷子数量"
+                                     IsChecked="{Binding Path=Settings.BrushOptimization, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static local:BrushOptimization.FewestBrushes}}" />
+
+                        <DataGrid Grid.Column="2" Grid.Row="0" Grid.RowSpan="4"
+                                  Width="250" Height="100"
+                                  ItemsSource="{Binding TriggerEntityWildcards}"
+                                  AutoGenerateColumns="False"
+                                  CanUserReorderColumns="False"
+                                  CanUserSortColumns="False"
+                                  SelectionMode="Single"
+                                  SelectedIndex="{Binding SelectedTriggerEntityWildcardIndex}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="触发器实体类名通配符" Binding="{Binding Value}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        
+                        <Button Grid.Column="3" Grid.Row="0"
+                                Width="75" HorizontalContentAlignment="Center"
+                                Content="添加" Command="{Binding AddTriggerEntityWildcard}"/>
+                        <Button Grid.Column="3" Grid.Row="1"
+                                Width="75" HorizontalContentAlignment="Center"
+                                Content="移除" Command="{Binding RemoveTriggerEntityWildcard}"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="面到刷子反编译器">
+                <Grid ColumnDefinitions="Auto">
+                    <Grid.RowDefinitions>
+                        <RowDefinition SharedSizeGroup="DecompilerTabItemHeight"/>
+                    </Grid.RowDefinitions>
+
+                    <Label Content="无其他选项"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>
